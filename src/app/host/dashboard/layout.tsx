@@ -1,14 +1,17 @@
 ﻿import type { ReactNode } from "react";
+import RoleGuard from "@/components/auth/role-guard";
 import HostWorkspace from "@/components/dashboard/host-workspace";
 
-export default function HostLayout({
+export default function ProtectedLayout({
   children
 }: {
   children: ReactNode
 }) {
   return (
-    <HostWorkspace>
-      {children}
-    </HostWorkspace>
+    <RoleGuard allowed={["host"]}>
+      <HostWorkspace>
+        {children}
+      </HostWorkspace>
+    </RoleGuard>
   );
 }

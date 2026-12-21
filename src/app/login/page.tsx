@@ -1,4 +1,4 @@
-
+﻿
 
 "use client";
 
@@ -10,6 +10,17 @@ import { Loader2, LockKeyhole, Mail } from "lucide-react";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
+function getRoleHome(user: unknown): string {
+  const account = user as {
+    role?: string;
+    isHost?: boolean;
+  } | null;
+
+  if (account?.role === "admin") return "/admin";
+  if (account?.isHost === true) return "/host/dashboard";
+
+  return "/my-bookings";
+}
 export default function LoginPage() {
   const router = useRouter();
 
@@ -36,7 +47,7 @@ export default function LoginPage() {
           sessionStorage.setItem("user", JSON.stringify(result.data));
 
           if (active) {
-            window.location.replace("/");
+            window.location.replace(getRoleHome(result.data));
           }
 
           return;
@@ -62,7 +73,7 @@ export default function LoginPage() {
       sessionStorage.setItem("user", JSON.stringify(user));
     }
 
-    window.location.replace("/");
+    window.location.replace(getRoleHome(user));
   };
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -273,10 +284,11 @@ export default function LoginPage() {
             href="/"
             className="text-sm text-gray-500 transition hover:text-violet-500 dark:hover:text-white"
           >
-            ← Back to Home
+            â† Back to Home
           </Link>
         </div>
       </div>
     </main>
   );
 }
+

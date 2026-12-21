@@ -112,18 +112,7 @@ export default function Navbar() {
         setUser(freshUser);
         sessionStorage.setItem("user", JSON.stringify(freshUser));
 
-        const adminResponse = await fetch(
-          `${API_URL}/api/admin/contacts`,
-          {
-            method: "GET",
-            credentials: "include",
-            cache: "no-store",
-          }
-        );
-
-        if (isActive) {
-          setIsAdmin(adminResponse.ok);
-        }
+        setIsAdmin(freshUser.role === "admin");
       } catch (error) {
         console.error("Navbar verification error:", error);
 
@@ -200,12 +189,23 @@ useEffect(() => {
         .toUpperCase()
     : "U";
 
-  const canManageStudios =
-    user?.isHost === true ||
-    user?.role === "admin" ||
-    isAdmin;
+  const canManageStudios = user?.isHost === true && user?.role !== "admin";
 
-  const desktopLinkClass = (href: string) =>
+  const roleActionHref =
+    user?.role === "admin"
+      ? "/admin"
+      : user?.isHost === true
+        ? "/host/dashboard"
+        : "/host/apply";
+
+  const roleActionLabel =
+    user?.role === "admin"
+      ? "Admin Dashboard"
+      : user?.isHost === true
+        ? "Host Dashboard"
+        : "Become a Host";
+
+const desktopLinkClass = (href: string) =>
     `text-sm font-medium transition-colors ${
       isLinkActive(href)
         ? "font-bold text-[#6941C6]"
@@ -344,7 +344,7 @@ useEffect(() => {
                       </p>
 
                       <p className="mt-2 text-xs font-semibold text-[#6941C6]">
-                        View Profile â†’
+                        {user.role === "admin" ? "Administrator" : user.isHost ? "Studio Host" : "Customer"} | View Profile â†’
                       </p>
                     </Link>
 
@@ -370,7 +370,7 @@ useEffect(() => {
                           className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-[#333] transition hover:bg-[#F8F7FB] hover:text-[#6941C6] dark:text-gray-200 dark:hover:bg-gray-800"
                         >
                           <LayoutDashboard size={17} />
-                          Dashboard
+                          Host Dashboard
                         </Link>
 
                         <Link
@@ -417,10 +417,10 @@ useEffect(() => {
               </div>
 
               <Link
-                href="/host/apply"
+                href={roleActionHref}
                 className="flex items-center gap-2 rounded-full bg-[#201A2D] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#6941C6] dark:bg-[#6941C6]"
               >
-                Become a Host
+                {roleActionLabel}
                 <ArrowUpRight size={16} />
               </Link>
             </>
@@ -434,10 +434,10 @@ useEffect(() => {
               </Link>
 
               <Link
-                href="/host/apply"
+                href={roleActionHref}
                 className="flex items-center gap-2 rounded-full bg-[#201A2D] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#6941C6] dark:bg-[#6941C6]"
               >
-                Become a Host
+                {roleActionLabel}
                 <ArrowUpRight size={16} />
               </Link>
             </>
@@ -545,7 +545,7 @@ useEffect(() => {
                     </p>
 
                     <p className="mt-1 text-xs font-semibold text-[#6941C6]">
-                      View Profile â†’
+                      {user.role === "admin" ? "Administrator" : user.isHost ? "Studio Host" : "Customer"} | View Profile â†’
                     </p>
                   </div>
 
@@ -574,7 +574,7 @@ useEffect(() => {
                       className="flex items-center gap-3 text-sm font-medium text-[#201A2D] hover:text-[#6941C6] dark:text-gray-200"
                     >
                       <LayoutDashboard size={18} />
-                      Dashboard
+                      Host Dashboard
                     </Link>
 
                     <Link
@@ -608,11 +608,11 @@ useEffect(() => {
                 </Link>
 
                 <Link
-                  href="/host/apply"
+                  href={roleActionHref}
                   onClick={() => setIsOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-full bg-[#201A2D] py-3 text-sm font-semibold text-white dark:bg-[#6941C6]"
                 >
-                  Become a Host
+                  {roleActionLabel}
                   <ArrowUpRight size={16} />
                 </Link>
 
@@ -636,11 +636,11 @@ useEffect(() => {
                 </Link>
 
                 <Link
-                  href="/host/apply"
+                  href={roleActionHref}
                   onClick={() => setIsOpen(false)}
                   className="flex-1 rounded-full bg-[#201A2D] py-3 text-center text-sm font-semibold text-white dark:bg-[#6941C6]"
                 >
-                  Become a Host
+                  {roleActionLabel}
                 </Link>
               </div>
             )}
@@ -650,6 +650,8 @@ useEffect(() => {
     </header>
   );
 }
+
+
 
 
 
