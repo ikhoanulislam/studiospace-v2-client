@@ -1,11 +1,26 @@
+﻿import CreativeFooterCTA from "@/components/layout/creative-footer-cta";
+import AuroraEffects from "@/components/motion/aurora-effects";
+import SignatureEffects from "@/components/motion/signature-effects";
 
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./production-quality.css";
+import "./booking-experience.css";
+import "./workspace.css";
+import "./admin-experience.css";
+import "./host-experience.css";
+import "./auth-experience.css";
+import "./story-pages.css";
+import "./brand-experience.css";
+import "./marketplace.css";
+import "./design-system.css";
+import "./cinematic.css";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import Providers from "./providers";
+import MotionShell from "@/components/motion/motion-shell";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,16 +48,31 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans`}
       >
-        <Providers>
+        <Providers><AuroraEffects /><SignatureEffects /><MotionShell>
           <Suspense fallback={<div className="h-20" />}>
             <Navbar />
           </Suspense>
 
           <main className="min-h-screen">{children}</main>
 
+          <CreativeFooterCTA />
           <Footer />
-        </Providers>
+        </MotionShell></Providers>
       </body>
     </html>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+

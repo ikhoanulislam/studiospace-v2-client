@@ -1,0 +1,114 @@
+﻿/* StudioSpace V4 - Production Quality */
+
+.ss-loading-skeleton {
+  background: linear-gradient(
+    100deg,
+    #8b5cf610 20%,
+    #8b5cf625 50%,
+    #8b5cf610 80%
+  );
+  background-size: 200% 100%;
+  animation: ss-skeleton 1.6s ease-in-out infinite;
+}
+
+@keyframes ss-skeleton {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.dark .ss-loading-skeleton {
+  background-color: #ffffff08;
+}
+
+.ss-error-page {
+  display: flex;
+  min-height: 65vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--ss-text,#171322);
+}
+
+.ss-error-icon {
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 90px;
+  border-radius: 26px;
+  background: #8b5cf615;
+  color: var(--ss-primary,#7c3aed);
+}
+
+.ss-error-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.ss-error-page h1 {
+  font-size: clamp(32px,5vw,60px);
+  line-height: 1.1;
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+
+.ss-error-page > p {
+  max-width: 480px;
+  line-height: 1.8;
+  color: var(--ss-muted,#655f72);
+}
+
+.ss-error-primary,
+.ss-error-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.ss-error-primary {
+  background: #6d28d9;
+  color: white;
+}
+
+.ss-error-secondary {
+  border: 1px solid var(--ss-border,#e5e0ef);
+  background: var(--ss-surface,#fff);
+}
+
+:where(a,button,input,select,textarea):focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 4px;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-loading-skeleton {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}

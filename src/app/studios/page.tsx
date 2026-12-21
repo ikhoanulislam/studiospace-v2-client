@@ -1,8 +1,9 @@
-
+﻿
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { StudioCollage } from "@/components/visual/creative-experience";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -186,7 +187,7 @@ export default function StudiosPage() {
     <main className="min-h-screen bg-[#F8F7FB] text-[#201A2D] transition-colors duration-300 dark:bg-[#151220] dark:text-gray-100">
 
       {/* Header */}
-      <section className="bg-[#191919] px-5 py-16 text-white transition-colors duration-300 dark:bg-[#0B101A] md:py-24">
+      <section className="ss-marketplace-hero bg-[#191919] px-5 py-16 text-white transition-colors duration-300 dark:bg-[#0B101A] md:py-24">
         <div className="mx-auto max-w-[1440px] md:px-10 lg:px-16">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#6941C6]">
             Discover creative spaces
@@ -203,7 +204,8 @@ export default function StudiosPage() {
             environments for your next big idea.
           </p>
 
-          {/* Search */}
+          <StudioCollage />
+{/* Search */}
           <div className="mt-9 flex max-w-2xl items-center gap-3 rounded-full bg-white p-2 dark:bg-[#211C30]">
             <Search className="ml-3 shrink-0 text-[#655F72] dark:text-gray-400" size={20} />
 
@@ -229,7 +231,42 @@ export default function StudiosPage() {
       {/* Listing */}
       <section className="mx-auto max-w-[1440px] px-5 py-14 md:px-10 lg:px-16">
 
-        {/* Categories */}
+        <div className="ss-category-photo-filter mb-8 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+  {[
+    { name: "Photography", image: "photo" },
+    { name: "Music Suite", image: "music" },
+    { name: "Podcast Lounge", image: "podcast" },
+    { name: "Film & Production", image: "film" },
+    { name: "Art Workshop", image: "art" }
+  ].map(item => (
+    <button
+      key={item.name}
+      type="button"
+      aria-pressed={category === item.name}
+      onClick={() => setCategory(
+        category === item.name ? "All Studios" : item.name
+      )}
+      className={`group relative isolate min-h-36 overflow-hidden rounded-2xl text-left text-white transition hover:-translate-y-1 ${
+        category === item.name
+          ? "ring-4 ring-violet-500"
+          : "ring-1 ring-white/10"
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 bg-cover bg-center transition duration-500 group-hover:scale-110"
+        style={{
+          backgroundImage: `url(/images/experience/${item.image}.jpg)`
+        }}
+      />
+      <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/40 to-black/20" />
+      <span className="absolute inset-x-0 bottom-0 p-4 text-sm font-bold">
+        {item.name}
+      </span>
+    </button>
+  ))}
+</div>
+{/* Categories */}
         <div className="mb-10">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#6941C6]">
             Browse by category
@@ -253,7 +290,7 @@ export default function StudiosPage() {
         </div>
 
         {/* Filters and Results */}
-        <div className="grid gap-10 lg:grid-cols-[260px_1fr]">
+        <div className="ss-v4-marketplace grid gap-10 lg:grid-cols-[260px_1fr]">
 
           {/* Sidebar */}
           <aside className="h-fit rounded-3xl border border-[#E5E0EE] bg-white p-6 dark:border-gray-700 dark:bg-[#211C30]">
@@ -388,7 +425,7 @@ export default function StudiosPage() {
                   return (
                     <article
                       key={studio.id}
-                      className="group overflow-hidden rounded-3xl border border-[#E5E0EE] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-gray-700 dark:bg-[#211C30]"
+                      className="ss-v4-listing group overflow-hidden rounded-3xl border border-[#E5E0EE] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-gray-700 dark:bg-[#211C30]"
                     >
                       <div className="relative h-56 overflow-hidden">
                         {imageUrl ? (
@@ -501,7 +538,7 @@ export default function StudiosPage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-[#191919] px-5 py-16 text-center text-white transition-colors duration-300 dark:bg-[#0B101A]">
+      <section className="ss-marketplace-hero bg-[#191919] px-5 py-16 text-center text-white transition-colors duration-300 dark:bg-[#0B101A]">
         <h2 className="font-serif text-3xl font-bold md:text-4xl">
           Your next creative space is waiting.
         </h2>
@@ -521,3 +558,5 @@ export default function StudiosPage() {
     </main>
   );
 }
+
+

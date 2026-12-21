@@ -1,0 +1,97 @@
+﻿/* StudioSpace V4 — Premium Marketplace */
+
+.ss-marketplace-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 80% 20%,
+      #7c3aed55,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 10% 90%,
+      #ec489930,
+      transparent 45%
+    ),
+    #0b1020 !important;
+}
+
+.ss-marketplace-hero h1 {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(40px,5vw,76px);
+  line-height: 1.08;
+  letter-spacing: -.05em;
+}
+
+.ss-marketplace-hero input {
+  min-height: 48px;
+}
+
+.ss-v4-listing {
+  position: relative;
+  isolation: isolate;
+  border-radius: 24px !important;
+  overflow: hidden;
+  border: 1px solid var(--ss-border,#e5e0ef);
+  background: var(--ss-surface,#fff);
+  box-shadow: 0 8px 30px #00000008;
+  transition:
+    box-shadow .3s,
+    border-color .3s,
+    translate .3s;
+}
+
+.ss-v4-listing img {
+  transition: scale .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.ss-v4-listing h2,
+.ss-v4-listing h3 {
+  font-family: var(--font-geist-sans), sans-serif;
+  letter-spacing: -.025em;
+}
+
+@media (hover: hover) {
+  .ss-v4-listing:hover {
+    translate: 0 -5px;
+    border-color: #8b5cf680;
+    box-shadow: 0 20px 55px #7c3aed20;
+  }
+
+  .ss-v4-listing:hover img {
+    scale: 1.06;
+  }
+}
+
+.ss-v4-marketplace aside {
+  border-radius: 24px;
+}
+
+.ss-v4-marketplace input[type="range"] {
+  accent-color: #7c3aed;
+}
+
+.ss-v4-marketplace button,
+.ss-v4-marketplace select {
+  transition:
+    background-color .2s,
+    border-color .2s,
+    box-shadow .2s;
+}
+
+.ss-v4-marketplace input:focus-visible,
+.ss-v4-marketplace select:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-v4-listing,
+  .ss-v4-listing img {
+    transition: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+}

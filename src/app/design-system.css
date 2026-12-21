@@ -1,0 +1,143 @@
+﻿/* StudioSpace V4 — Design Foundation */
+
+:root {
+  --ss-primary: #6d28d9;
+  --ss-secondary: #ec4899;
+  --ss-background: #f8f7fc;
+  --ss-surface: #ffffff;
+  --ss-text: #171322;
+  --ss-muted: #655f72;
+  --ss-border: #e5e0ef;
+  --ss-radius: 24px;
+}
+
+.dark {
+  --ss-primary: #a78bfa;
+  --ss-background: #0b1020;
+  --ss-surface: #171b2d;
+  --ss-text: #f5f3ff;
+  --ss-muted: #b8b5ca;
+  --ss-border: #ffffff18;
+}
+
+.ss-v4-home {
+  background: var(--ss-background);
+  color: var(--ss-text);
+}
+
+.ss-v4-home h1,
+.ss-v4-home h2,
+.ss-v4-home h3 {
+  font-family: var(--font-geist-sans), sans-serif;
+  text-wrap: balance;
+}
+
+.ss-v4-container {
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: clamp(20px,4vw,64px);
+  margin-inline: auto;
+}
+
+.ss-v4-section {
+  padding-block: clamp(64px,8vw,112px);
+  background:
+    radial-gradient(
+      ellipse at 5% 0%,
+      #8b5cf610,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 95% 100%,
+      #06b6d410,
+      transparent 50%
+    ),
+    var(--ss-background);
+}
+
+.ss-v4-heading {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.ss-v4-eyebrow {
+  display: inline-flex;
+  padding: 8px 15px;
+  border: 1px solid #8b5cf630;
+  border-radius: 100px;
+  background: #8b5cf610;
+  color: var(--ss-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.ss-v4-heading h2 {
+  margin-top: 22px;
+  font-size: clamp(36px,5vw,64px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 700;
+}
+
+.ss-v4-heading p {
+  margin-top: 18px;
+  color: var(--ss-muted);
+  line-height: 1.8;
+}
+
+.ss-v4-step {
+  padding: 28px;
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius);
+  background: var(--ss-surface);
+  box-shadow: 0 8px 35px #00000005;
+}
+
+.ss-v4-step-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+}
+
+.ss-v4-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 15px 28px;
+  border-radius: 100px;
+  background: linear-gradient(110deg,#6d28d9,#be185d);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform .25s,box-shadow .25s;
+}
+
+@media (hover: hover) {
+  .ss-v4-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #7c3aed40;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--ss-primary);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

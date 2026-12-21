@@ -1,0 +1,169 @@
+﻿/* StudioSpace V4 - Admin Command Center */
+
+.ss-admin-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 22px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #8b5cf615;
+  color: var(--ss-primary,#7c3aed);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+
+.ss-admin-sidebar-note {
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid #8b5cf625;
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      135deg,
+      #8b5cf615,
+      #06b6d408
+    );
+  color: var(--ss-text,#171322);
+}
+
+.ss-admin-sidebar-note > svg {
+  color: var(--ss-primary,#7c3aed);
+}
+
+.ss-admin-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 320px;
+  padding: clamp(28px,5vw,60px);
+  border-radius: 26px;
+  background: #0b1020;
+  color: white;
+}
+
+.ss-admin-banner-image {
+  position: absolute;
+  inset: 0 0 0 35%;
+  z-index: -4;
+}
+
+.ss-admin-banner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(
+      ellipse at 95% 0%,
+      #06b6d450,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 0% 100%,
+      #8b5cf650,
+      transparent 60%
+    ),
+    linear-gradient(
+      90deg,
+      #0b1020,
+      #0b1020eb 45%,
+      #0b102055
+    );
+}
+
+.ss-admin-banner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid #ffffff30;
+  border-radius: 100px;
+  background: #ffffff10;
+  color: #c4b5fd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.ss-admin-banner h2 {
+  margin-top: 22px;
+  font-family: var(--font-geist-sans),sans-serif;
+  font-size: clamp(38px,4.5vw,70px);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -.05em;
+}
+
+.ss-admin-banner h2 span {
+  display: block;
+  background: linear-gradient(100deg,#c4b5fd,#67e8f9);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ss-admin-workspace .ss-workspace-content [data-slot="card"] {
+  border-radius: 20px;
+  border-color: var(--ss-border,#e5e0ef);
+}
+
+.ss-admin-workspace .ss-workspace-content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.ss-admin-workspace .ss-workspace-content th {
+  padding: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+
+.ss-admin-workspace .ss-workspace-content td {
+  padding: 14px;
+  vertical-align: middle;
+}
+
+.ss-admin-workspace .ss-workspace-content tbody tr {
+  transition: background .2s;
+}
+
+.ss-admin-workspace .ss-workspace-content tbody tr:hover {
+  background: #8b5cf608;
+}
+
+.ss-admin-workspace .ss-workspace-content input,
+.ss-admin-workspace .ss-workspace-content select {
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .ss-admin-banner {
+    min-height: 280px;
+    border-radius: 20px;
+  }
+
+  .ss-admin-banner-image {
+    inset: 0;
+  }
+
+  .ss-admin-banner-overlay {
+    background: #0b1020c9;
+  }
+
+  .ss-admin-sidebar-note {
+    display: none;
+  }
+
+  .ss-admin-workspace .ss-workspace-content {
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-admin-workspace * {
+    transition: none !important;
+  }
+}

@@ -1,28 +1,308 @@
-"use client";
+﻿"use client";
+
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ChevronLeft, ChevronRight, Search, Pause, Play } from "lucide-react";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion
+} from "motion/react";
+
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Search,
+  MapPin,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  Pause
+} from "lucide-react";
+
 const slides = [
- {label:"01 / SOUND", title:"Make space for your next big idea.", image:"photo-1598488035139-bdbb2231ce04", desc:"Discover recording rooms, production studios and spaces built for creative work."},
- {label:"02 / IMAGE", title:"Your vision deserves a stage.", image:"photo-1492691527719-9d1e07e534b4", desc:"Find photography spaces and film studios for your next production."},
- {label:"03 / VOICE", title:"Let your creativity be heard.", image:"photo-1590602847861-f357a9332bbc", desc:"Explore podcast lounges and recording spaces for your next conversation."},
+  {
+    category: "Photography",
+    title: "Capture the",
+    highlight: "extraordinary.",
+    description: "Discover inspiring photography spaces for your next creative vision.",
+    image: "photo",
+    color: "#ec4899"
+  },
+  {
+    category: "Music Suite",
+    title: "Make your",
+    highlight: "sound heard.",
+    description: "Find recording environments for musicians, producers and artists.",
+    image: "music",
+    color: "#f59e0b"
+  },
+  {
+    category: "Podcast Lounge",
+    title: "Give ideas",
+    highlight: "a voice.",
+    description: "Discover creative recording spaces for meaningful conversations.",
+    image: "podcast",
+    color: "#06b6d4"
+  },
+  {
+    category: "Film & Production",
+    title: "Bring stories",
+    highlight: "to life.",
+    description: "Explore production spaces for filmmakers and visual storytellers.",
+    image: "film",
+    color: "#a78bfa"
+  },
+  {
+    category: "Art Workshop",
+    title: "Create without",
+    highlight: "limits.",
+    description: "Find inspiring workshops for your next artistic project.",
+    image: "art",
+    color: "#34d399"
+  }
 ];
-export default function PremiumHero(){
- const [index,setIndex]=useState(0); const [playing,setPlaying]=useState(false); const [q,setQ]=useState(""); const [category,setCategory]=useState(""); const router=useRouter();
- useEffect(()=>{if(!playing)return;const id=window.setInterval(()=>setIndex(i=>(i+1)%slides.length),6500);return()=>window.clearInterval(id)},[playing]);
- const slide=slides[index];
- return <section className="mx-auto max-w-[1440px] px-4 pb-16 pt-5 md:px-10 lg:px-16">
-  <div className="premium-hero relative isolate flex min-h-[560px] flex-col justify-end overflow-hidden rounded-[2rem] bg-[#211C30] p-7 text-white md:min-h-[650px] md:p-14" aria-roledescription="carousel" aria-label="Creative spaces">
-   <div key={slide.image} className="premium-hero-image absolute inset-0 -z-20 bg-cover bg-center" style={{backgroundImage:`url(https://images.unsplash.com/${slide.image}?auto=format&fit=crop&w=1800&q=85)`}}/>
-   <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#171124]/95 via-[#171124]/70 to-[#171124]/15"/>
-   <div key={slide.label} className="premium-enter max-w-3xl" aria-live="polite"><p className="mb-5 text-xs font-bold uppercase tracking-[.25em] text-violet-200">StudioSpace / {slide.label}</p><h1 className="text-5xl font-semibold leading-[1.04] tracking-[-.055em] md:text-7xl lg:text-8xl">{slide.title}</h1><p className="mt-6 max-w-lg text-base leading-7 text-white/85 md:text-lg">{slide.desc}</p><div className="mt-8 flex flex-wrap gap-3"><Link href="/studios" className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-4 font-semibold text-[#201A2D] hover:bg-violet-100">Explore Studios <ArrowRight size={18}/></Link><Link href="/host/apply" className="rounded-full border border-white/50 px-6 py-4 font-semibold hover:bg-white/15">Host Your Space</Link></div></div>
-   <div className="mt-12 flex flex-wrap items-center justify-between gap-4"><div className="flex gap-2">{slides.map((s,i)=><button key={s.label} type="button" aria-label={`Show slide ${i+1}`} aria-pressed={i===index} onClick={()=>setIndex(i)} className={`h-3 rounded-full transition-all ${i===index?'w-10 bg-white':'w-3 bg-white/45'}`}/>)}</div><div className="flex gap-2">{[{label:'Previous slide',icon:ChevronLeft,action:()=>setIndex(i=>(i+2)%3)},{label:playing?'Pause slideshow':'Play slideshow',icon:playing?Pause:Play,action:()=>setPlaying(v=>!v)},{label:'Next slide',icon:ChevronRight,action:()=>setIndex(i=>(i+1)%3)}].map(({label,icon:Icon,action})=><button key={label} type="button" aria-label={label} onClick={action} className="rounded-full border border-white/40 p-3 hover:bg-white/20"><Icon size={19}/></button>)}</div></div>
-  </div>
-  <form onSubmit={e=>{e.preventDefault();const params=new URLSearchParams();if(q.trim())params.set('q',q.trim());if(category)params.set('category',category);router.push(`/studios?${params.toString()}`)}} className="relative mx-auto -mt-3 grid max-w-5xl gap-4 rounded-3xl border border-violet-100 bg-white p-5 shadow-xl dark:border-white/10 dark:bg-[#211C30] md:grid-cols-[1fr_1fr_auto] md:p-7">
-   <label className="grid gap-2 text-xs font-semibold uppercase tracking-wider">Location or studio<input value={q} onChange={e=>setQ(e.target.value)} placeholder="Where do you want to create?" className="min-w-0 rounded-xl border border-gray-200 bg-transparent p-3 text-sm font-normal normal-case tracking-normal dark:border-white/20"/></label>
-   <label className="grid gap-2 text-xs font-semibold uppercase tracking-wider">Studio category<select value={category} onChange={e=>setCategory(e.target.value)} className="rounded-xl border border-gray-200 bg-transparent p-3 text-sm font-normal normal-case tracking-normal dark:border-white/20 dark:bg-[#211C30]"><option value="">All studios</option>{['Photography','Film & Production','Podcast Lounge','Music Suite','Art Workshop'].map(c=><option key={c}>{c}</option>)}</select></label>
-   <button type="submit" className="flex items-center justify-center gap-2 self-end rounded-xl bg-[#6941C6] px-7 py-3.5 font-semibold text-white hover:bg-[#5230A5]"><Search size={18}/> Find a space</button>
-  </form>
- </section>
+
+export default function PremiumHero() {
+  const router = useRouter();
+  const reduced = useReducedMotion();
+
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+
+  const slide = slides[index];
+
+  useEffect(() => {
+    if (!playing || reduced) return;
+
+    const timer = window.setInterval(() => {
+      setIndex(i => (i + 1) % slides.length);
+    }, 7000);
+
+    return () => window.clearInterval(timer);
+  }, [playing, reduced]);
+
+  function changeSlide(direction: number) {
+    setIndex(i =>
+      (i + direction + slides.length) % slides.length
+    );
+  }
+
+  return (
+    <section className="ss-cinema-wrapper">
+
+      <div
+        className="ss-cinema-hero"
+        aria-label="Explore creative studio categories"
+        aria-roledescription="carousel"
+      >
+
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={slide.image}
+            className="ss-cinema-background"
+            initial={{ opacity: reduced ? 1 : 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduced ? 0 : 0.8 }}
+          >
+            <Image
+              src={`/images/experience/${slide.image}.jpg`}
+              alt={`${slide.category} inspiration`}
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="ss-cinema-overlay" />
+
+        <div
+          className="ss-cinema-glow"
+          style={{ background: slide.color }}
+        />
+
+        <div className="ss-cinema-content">
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={slide.category}
+              initial={reduced ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: -12 }}
+              transition={{ duration: reduced ? 0 : 0.45 }}
+              aria-live={playing ? "off" : "polite"}
+            >
+
+              <div className="ss-cinema-tag">
+                <span style={{ background: slide.color }} />
+                Spaces for creators
+              </div>
+
+              <h1 className="ss-cinema-title">
+                {slide.title}
+                <span style={{ color: slide.color }}>
+                  {slide.highlight}
+                </span>
+              </h1>
+
+              <p className="ss-cinema-description">
+                {slide.description}
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+
+                <Link
+                  href={`/studios?category=${encodeURIComponent(slide.category)}`}
+                  className="ss-cinema-primary"
+                >
+                  Explore {slide.category}
+                  <ArrowUpRight size={20} />
+                </Link>
+
+                <Link
+                  href="/host/apply"
+                  className="ss-cinema-secondary"
+                >
+                  Become a host
+                  <ArrowRight size={18} />
+                </Link>
+
+              </div>
+
+            </motion.div>
+          </AnimatePresence>
+
+        </div>
+
+        <div className="ss-cinema-bottom">
+
+          <div className="ss-cinema-thumbnails">
+
+            {slides.map((item, i) => (
+              <button
+                key={item.category}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Show ${item.category}`}
+                aria-pressed={index === i}
+                className={`ss-cinema-thumb ${index === i ? "active" : ""}`}
+              >
+                <Image
+                  src={`/images/experience/${item.image}.jpg`}
+                  alt=""
+                  fill
+                  sizes="110px"
+                  className="object-cover"
+                />
+
+                <span>{item.category}</span>
+              </button>
+            ))}
+
+          </div>
+
+          <div className="ss-cinema-controls">
+
+            <button
+              type="button"
+              aria-label="Previous slide"
+              onClick={() => changeSlide(-1)}
+            >
+              <ChevronLeft size={20} />
+            </button>
+
+            {!reduced && (
+              <button
+                type="button"
+                aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+                onClick={() => setPlaying(v => !v)}
+              >
+                {playing ? <Pause size={18} /> : <Play size={18} />}
+              </button>
+            )}
+
+            <button
+              type="button"
+              aria-label="Next slide"
+              onClick={() => changeSlide(1)}
+            >
+              <ChevronRight size={20} />
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <form
+        className="ss-cinema-search"
+        onSubmit={e => {
+          e.preventDefault();
+
+          const params = new URLSearchParams();
+
+          if (search.trim()) params.set("q", search.trim());
+          if (category) params.set("category", category);
+
+          router.push(`/studios?${params.toString()}`);
+        }}
+      >
+
+        <label className="ss-cinema-field">
+
+          <MapPin size={23} className="text-violet-500" />
+
+          <div className="min-w-0 flex-1">
+            <span>Location or studio</span>
+
+            <input
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              placeholder="Where do you want to create?"
+            />
+          </div>
+
+        </label>
+
+        <label className="ss-cinema-field">
+
+          <Search size={23} className="text-pink-500" />
+
+          <div className="min-w-0 flex-1">
+
+            <span>Creative category</span>
+
+            <select
+              value={category}
+              onChange={e => setCategory(e.target.value)}
+            >
+              <option value="">All creative spaces</option>
+
+              {slides.map(item => (
+                <option key={item.category}>
+                  {item.category}
+                </option>
+              ))}
+            </select>
+
+          </div>
+
+        </label>
+
+        <button type="submit" className="ss-cinema-search-button">
+          <Search size={20} />
+          Find my studio
+        </button>
+
+      </form>
+
+    </section>
+  );
 }

@@ -1,0 +1,106 @@
+﻿/* StudioSpace V4 - Host Business Experience */
+
+.ss-host-business-label {
+  display: inline-flex;
+  margin-top: 20px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #8b5cf615;
+  color: var(--ss-primary,#7c3aed);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+
+.ss-host-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 320px;
+  padding: clamp(28px,5vw,60px);
+  border-radius: 26px;
+  background: #15102c;
+  color: white;
+}
+
+.ss-host-banner-image {
+  position: absolute;
+  inset: 0 0 0 30%;
+  z-index: -4;
+}
+
+.ss-host-banner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      #8b5cf650,
+      transparent 60%
+    ),
+    linear-gradient(
+      90deg,
+      #15102c,
+      #15102ce0 45%,
+      #15102c40
+    );
+}
+
+.ss-host-banner h2 {
+  margin-top: 18px;
+  font-family: var(--font-geist-sans),sans-serif;
+  font-size: clamp(34px,4.5vw,66px);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -.05em;
+}
+
+.ss-host-banner h2 span {
+  display: block;
+  color: #c4b5fd;
+}
+
+.ss-host-workspace .ss-workspace-content [data-slot="card"] {
+  border-radius: 20px;
+  transition: box-shadow .25s,border-color .25s;
+}
+
+.ss-host-workspace .ss-workspace-content input,
+.ss-host-workspace .ss-workspace-content select {
+  border-radius: 10px;
+}
+
+.ss-host-workspace .ss-workspace-content input:focus-visible,
+.ss-host-workspace .ss-workspace-content select:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .ss-host-workspace .ss-workspace-content [data-slot="card"]:hover {
+    border-color: #8b5cf650;
+    box-shadow: 0 12px 35px #8b5cf610;
+  }
+}
+
+@media (max-width: 600px) {
+  .ss-host-banner {
+    min-height: 280px;
+    border-radius: 20px;
+  }
+
+  .ss-host-banner-image {
+    inset: 0;
+  }
+
+  .ss-host-banner-overlay {
+    background: #15102cbb;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-host-workspace * {
+    transition: none !important;
+  }
+}
