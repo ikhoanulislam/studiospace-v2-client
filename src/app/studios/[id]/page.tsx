@@ -1,3 +1,6 @@
+﻿import WishlistButton from "@/components/studios/wishlist-button";
+import StudioActions from "@/components/studios/studio-actions";
+import StudioGallery from "@/components/studios/studio-gallery";
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -70,27 +73,14 @@ export default async function StudioDetailsPage({ params }: PageProps) {
   const price = Number(studio.price) || 0;
   const deposit = Number(studio.securityDeposit) || 0;
 
-  const fallbackImage =
-    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85";
 
-  const imageUrl = studio.image?.startsWith("http")
-    ? studio.image
-    : fallbackImage;
 
-  const features =
-    studio.amenities?.length
-      ? studio.amenities
-      : [
-          "Creative Workspace",
-          "Comfortable Seating",
-          "High-Speed WiFi",
-          "Professional Equipment",
-        ];
+  const features = studio.amenities ?? [];
 
   const openingHours = "9:00 AM - 8:00 PM";
 
   return (
-    <main className="min-h-screen bg-[#F8F7FB] text-[#201A2D] transition-colors dark:bg-gray-950 dark:text-white">
+    <div className="min-h-screen bg-[#F8F7FB] text-[#201A2D] transition-colors dark:bg-gray-950 dark:text-white">
       {/* Breadcrumb */}
       <section className="mx-auto max-w-[1440px] px-5 pt-8 md:px-10 lg:px-16">
         <Link
@@ -137,7 +127,7 @@ export default async function StudioDetailsPage({ params }: PageProps) {
             </p>
 
             <p className="text-3xl font-bold">
-              ৳{price.toLocaleString("en-BD")}
+              à§³{price.toLocaleString("en-BD")}
               <span className="text-base font-normal text-gray-500 dark:text-gray-400">
                 /hr
               </span>
@@ -147,30 +137,19 @@ export default async function StudioDetailsPage({ params }: PageProps) {
       </section>
 
       {/* Image Gallery */}
-      <section className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
-        <div className="grid gap-3 overflow-hidden rounded-3xl md:grid-cols-3">
-          <div
-            className="h-[300px] bg-cover bg-center md:col-span-2 md:h-[480px]"
-            style={{ backgroundImage: `url("${imageUrl}")` }}
-          />
+<section className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16">
+  <StudioGallery
+    key={id}
+    image={studio.image}
+    name={studio.name}
+  />
+</section>
+<section className="mx-auto flex max-w-[1440px] items-center justify-end gap-3 px-5 pt-5 md:px-10 lg:px-16">
+  <WishlistButton studioId={id} />
+  <StudioActions studioId={id} name={studio.name} />
+</section>
 
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-1">
-            <div
-              className="min-h-[140px] rounded-xl bg-cover bg-center md:rounded-none"
-              style={{ backgroundImage: `url("${imageUrl}")` }}
-            />
-
-            <div className="flex min-h-[140px] items-center justify-center bg-[#E5E0EE] text-gray-500 dark:bg-gray-800 dark:text-gray-400">
-              <div className="text-center">
-                <Camera size={28} className="mx-auto mb-2" />
-                <p className="text-sm">Studio Gallery</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
+{/* Main Content */}
       <section className="mx-auto grid max-w-[1440px] gap-12 px-5 py-14 md:px-10 lg:grid-cols-[1fr_380px] lg:px-16">
         <div>
           {/* About */}
@@ -202,7 +181,12 @@ export default async function StudioDetailsPage({ params }: PageProps) {
             </h2>
 
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
-              {features.map((feature, index) => (
+              {features.length === 0 && (
+  <p className="text-sm text-gray-500">
+    No amenities have been listed by the host.
+  </p>
+)}
+{features.map((feature, index) => (
                 <div
                   key={`${feature}-${index}`}
                   className="flex items-center gap-3"
@@ -284,7 +268,7 @@ export default async function StudioDetailsPage({ params }: PageProps) {
                 <div>
                   <p className="text-sm font-bold">Security Deposit</p>
                   <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    ৳{deposit.toLocaleString("en-BD")}
+                    à§³{deposit.toLocaleString("en-BD")}
                   </p>
                 </div>
               </div>
@@ -324,6 +308,8 @@ export default async function StudioDetailsPage({ params }: PageProps) {
           <ArrowUpRight size={17} />
         </Link>
       </section>
-    </main>
+    </div>
   );
 }
+
+

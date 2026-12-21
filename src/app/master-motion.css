@@ -1,0 +1,103 @@
+﻿/* StudioSpace - Master Motion System */
+
+:root {
+  --ss-motion-fast: 180ms;
+  --ss-motion-normal: 300ms;
+  --ss-motion-reveal: 550ms;
+  --ss-motion-ease: cubic-bezier(.22,1,.36,1);
+}
+
+.ss-master-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: 3px;
+  pointer-events: none;
+  transform-origin: left;
+  background: linear-gradient(
+    90deg,
+    #8b5cf6,
+    #ec4899,
+    #06b6d4
+  );
+}
+
+.ss-master-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ss-master-ambient span {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .10;
+  animation: ss-master-float 24s ease-in-out infinite alternate;
+}
+
+.ss-master-ambient span:nth-child(1) {
+  top: -150px;
+  left: -100px;
+  background: #8b5cf6;
+}
+
+.ss-master-ambient span:nth-child(2) {
+  top: 40%;
+  right: -180px;
+  background: #ec4899;
+  animation-delay: -8s;
+}
+
+.ss-master-ambient span:nth-child(3) {
+  bottom: -200px;
+  left: 30%;
+  background: #06b6d4;
+  animation-delay: -16s;
+}
+
+@keyframes ss-master-float {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(45px,-35px,0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ss-v4-listing {
+    transition:
+      transform var(--ss-motion-normal) var(--ss-motion-ease),
+      box-shadow var(--ss-motion-normal) ease;
+  }
+
+  .ss-v4-listing:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #8b5cf615;
+  }
+}
+
+@media (max-width: 768px) {
+  .ss-master-ambient span {
+    width: 220px;
+    height: 220px;
+    filter: blur(65px);
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-master-progress {
+    display: none;
+  }
+
+  .ss-master-ambient span {
+    animation: none;
+  }
+
+  .ss-v4-listing {
+    transition: none;
+    transform: none !important;
+  }
+}

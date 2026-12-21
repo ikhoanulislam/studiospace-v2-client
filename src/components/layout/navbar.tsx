@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import Link from "next/link";
@@ -26,9 +26,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL;
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Explore Studios", href: "/studios" },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "About Us", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Events", href: "/events" },
 ];
 
 type UserData = {
@@ -164,7 +162,28 @@ export default function Navbar() {
     window.location.assign("/");
   };
 
-  // Active route checking
+  // Premium navigation controls
+useEffect(() => {
+  setIsOpen(false);
+  setIsProfileOpen(false);
+}, [pathname]);
+
+useEffect(() => {
+  const closeMenus = (event: KeyboardEvent) => {
+    if (event.key === "Escape") {
+      setIsOpen(false);
+      setIsProfileOpen(false);
+    }
+  };
+
+  window.addEventListener("keydown", closeMenus);
+
+  return () => {
+    window.removeEventListener("keydown", closeMenus);
+  };
+}, []);
+
+// Active route checking
   const isLinkActive = (href: string) => {
     if (href === "/") return pathname === "/";
     if (href === "/#how-it-works") return false;
@@ -194,7 +213,7 @@ export default function Navbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-[#F8F7FB]/95 backdrop-blur-xl dark:border-white/10 dark:bg-gray-950/95">
+    <header className="ss-premium-navbar sticky top-0 z-50 w-full border-b border-black/5 bg-[#F8F7FB]/95 backdrop-blur-xl dark:border-white/10 dark:bg-gray-950/95">
       <nav className="mx-auto flex h-20 max-w-360 items-center justify-between px-5 md:px-10 lg:px-16">
 
         {/* Logo */}
@@ -214,7 +233,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-9 lg:flex">
+        <div className="ss-desktop-navigation hidden items-center gap-5 xl:flex">
           {navLinks.map((link) => (
             <Link
               key={link.label}
@@ -227,12 +246,43 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-        </div>
+<details className="ss-discover-menu">
+  <summary>
+    Discover
+    <ChevronDown size={14} />
+  </summary>
 
-        {/* Desktop Actions */}
-        <div className="hidden items-center gap-5 lg:flex">
+  <div className="ss-discover-panel">
+    <Link href="/about">About StudioSpace</Link>
+    <Link href="/#how-it-works">How It Works</Link>
+    <Link href="/contact">Contact & Support</Link>
+  </div>
+</details>
+</div>
+{/* Desktop Actions */}
+        <div className="hidden items-center gap-3 xl:flex">
 
-          {/* Theme Toggle */}
+          <Link
+  href="/wishlist"
+  aria-label="Wishlist"
+  title="Wishlist"
+  className="ss-nav-wishlist"
+>
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>
+  </svg>
+</Link>
+{/* Theme Toggle */}
           <button
             type="button"
             onClick={toggleTheme}
@@ -254,6 +304,7 @@ export default function Navbar() {
               <div className="relative">
                 <button
                   type="button"
+                  aria-expanded={isProfileOpen}
                   onClick={() => setIsProfileOpen(!isProfileOpen)}
                   className="flex items-center gap-2 rounded-full border border-black/10 bg-white px-2 py-1.5 transition hover:border-[#6941C6] dark:border-white/10 dark:bg-gray-800"
                 >
@@ -269,7 +320,7 @@ export default function Navbar() {
                     </div>
                   )}
 
-                  <span className="max-w-28 truncate text-sm font-semibold text-[#201A2D] dark:text-white">
+                  <span className="hidden max-w-28 truncate text-sm font-semibold text-[#201A2D] dark:text-white">
                     {user.name || "My Account"}
                   </span>
 
@@ -293,7 +344,7 @@ export default function Navbar() {
                       </p>
 
                       <p className="mt-2 text-xs font-semibold text-[#6941C6]">
-                        View Profile →
+                        View Profile â†’
                       </p>
                     </Link>
 
@@ -399,7 +450,7 @@ export default function Navbar() {
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-[#201A2D] dark:border-white/10 dark:text-white lg:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-[#201A2D] dark:border-white/10 dark:text-white xl:hidden"
         >
           {isOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
@@ -407,10 +458,26 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className="border-t border-black/5 bg-[#F8F7FB] px-5 py-6 dark:border-white/10 dark:bg-gray-950 lg:hidden">
+        <div className="ss-mobile-navigation border-t border-black/5 bg-[#F8F7FB] px-5 py-6 dark:border-white/10 dark:bg-gray-950 xl:hidden">
           <div className="flex flex-col gap-5">
 
-            {/* Mobile Theme Toggle */}
+            <div className="ss-mobile-discover">
+  {[
+    ["Wishlist", "/wishlist"],
+    ["About Us", "/about"],
+    ["How It Works", "/#how-it-works"],
+    ["Contact", "/contact"]
+  ].map(([label, href]) => (
+    <Link
+      key={href}
+      href={href}
+      onClick={() => setIsOpen(false)}
+    >
+      {label}
+    </Link>
+  ))}
+</div>
+{/* Mobile Theme Toggle */}
             <button
               type="button"
               onClick={toggleTheme}
@@ -478,7 +545,7 @@ export default function Navbar() {
                     </p>
 
                     <p className="mt-1 text-xs font-semibold text-[#6941C6]">
-                      View Profile →
+                      View Profile â†’
                     </p>
                   </div>
 
@@ -583,3 +650,7 @@ export default function Navbar() {
     </header>
   );
 }
+
+
+
+

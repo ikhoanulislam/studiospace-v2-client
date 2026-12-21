@@ -1,6 +1,7 @@
-
+﻿
 
 "use client";
+import BookingAnalytics from "@/components/dashboard/booking-analytics";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -142,7 +143,7 @@ export default function MyBookingsPage() {
   };
 
   const formatPrice = (value: number) =>
-    `৳${Number(value || 0).toLocaleString("en-BD")}`;
+    `à§³${Number(value || 0).toLocaleString("en-BD")}`;
 
   return (
     <main className="min-h-screen bg-[#F8F7FB] px-5 py-12 text-[#201A2D] transition-colors dark:bg-[#0B1120] dark:text-gray-100 md:px-10">
@@ -163,7 +164,14 @@ export default function MyBookingsPage() {
           </p>
         </div>
 
-        {/* Statistics */}
+        {!loading && !error && (
+  <BookingAnalytics
+    bookings={bookings}
+    variant="customer"
+  />
+)}
+
+{/* Statistics */}
         <div className="mb-8 grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-[#E5E0EE] bg-white p-5 dark:border-gray-800 dark:bg-[#111827]">
             <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -447,3 +455,4 @@ export default function MyBookingsPage() {
     </main>
   );
 }
+

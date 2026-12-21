@@ -1,0 +1,192 @@
+﻿/* StudioSpace 4.1 Refinement */
+
+.ss-premium-navbar nav {
+  height: 72px;
+}
+
+.ss-desktop-navigation {
+  gap: 26px;
+}
+
+.ss-discover-menu {
+  position: relative;
+  color: var(--ss-text,#201a2d);
+}
+
+.ss-discover-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ss-discover-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.ss-discover-menu[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.ss-discover-panel {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: -20px;
+  z-index: 60;
+  width: 220px;
+  padding: 8px;
+  border: 1px solid var(--ss-border,#e5e0ef);
+  border-radius: 16px;
+  background: var(--ss-surface,#fff);
+  box-shadow: 0 15px 45px #0002;
+}
+
+.ss-discover-panel a {
+  display: block;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.ss-discover-panel a:hover {
+  background: #8b5cf615;
+  color: var(--ss-primary,#7c3aed);
+}
+
+.ss-discover-panel a::after {
+  display: none;
+}
+
+.ss-nav-wishlist {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--ss-border,#e5e0ef);
+  color: var(--ss-text,#201a2d);
+  transition: color .2s,background .2s;
+}
+
+.ss-nav-wishlist:hover {
+  color: #ec4899;
+  background: #ec489915;
+}
+
+.ss-mobile-discover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ss-mobile-discover a {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ss-border,#e5e0ef);
+  font-size: 13px;
+}
+
+/* More balanced homepage spacing */
+
+.ss-v4-home .ss-v4-section {
+  padding-block: clamp(48px,5vw,80px);
+}
+
+.ss-v4-home .ss-gradient-text {
+  animation-duration: 12s;
+}
+
+/* Improve dark theme secondary text */
+
+.dark {
+  --ss-muted: #c0bbd0;
+}
+
+/* Avoid unnecessary motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-nav-wishlist,
+  .ss-discover-menu * {
+    transition: none;
+  }
+}
+
+body:has(.ss-v4-home) .ss-footer-cta-wrapper {
+  display: none;
+}
+
+/* ===== FOOTER SOCIAL SYSTEM ===== */
+
+.ss-footer-social-section {
+  margin-top: 28px;
+}
+
+.ss-footer-social-section > p {
+  color: #ddd6fe;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.ss-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ss-footer-socials > a,
+.ss-footer-socials > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #ffffff20;
+  background: #ffffff08;
+  color: #ddd6fe;
+  transition:
+    transform .25s ease,
+    background .25s ease,
+    box-shadow .25s ease;
+}
+
+.ss-footer-socials a:hover {
+  transform: translateY(-5px);
+  color: white;
+  box-shadow: 0 8px 24px #8b5cf640;
+}
+
+.ss-footer-socials a[data-social="Facebook"]:hover {
+  background: #1877f2;
+}
+
+.ss-footer-socials a[data-social="Instagram"]:hover {
+  background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+}
+
+.ss-footer-socials a[data-social="LinkedIn"]:hover {
+  background: #0a66c2;
+}
+
+.ss-footer-socials a[data-social="YouTube"]:hover {
+  background: #ff0000;
+}
+
+.ss-footer-socials a[data-social="X"]:hover {
+  background: #000;
+}
+
+.ss-social-unavailable {
+  opacity: .55;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-footer-socials > a {
+    transition: none;
+    transform: none !important;
+  }
+}

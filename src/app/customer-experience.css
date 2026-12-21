@@ -1,0 +1,45 @@
+﻿.ss-wishlist-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #8b5cf625;
+  background: var(--ss-surface,#fff);
+  color: var(--ss-text,#201a2d);
+  cursor: pointer;
+  transition: color .2s, background .2s;
+}
+
+.ss-wishlist-button:hover,
+.ss-wishlist-button.is-saved {
+  background: #fce7f3;
+  color: #db2777;
+}
+
+.ss-share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1px solid #8b5cf640;
+  background: var(--ss-surface,#fff);
+  color: var(--ss-text,#201a2d);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ss-share-button:hover {
+  color: #8b5cf6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-wishlist-button,
+  .ss-share-button {
+    transition: none;
+  }
+}

@@ -1,5 +1,6 @@
-
+﻿
 "use client";
+import BookingAnalytics from "@/components/dashboard/booking-analytics";
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -86,7 +87,7 @@ export default function HostDashboard() {
         currentUser?.isHost !== true &&
         currentUser?.role !== "admin"
       ) {
-        throw new Error("Host permission পাওয়া যায়নি।");
+        throw new Error("Host permission à¦ªà¦¾à¦“à§Ÿà¦¾ à¦¯à¦¾à§Ÿà¦¨à¦¿à¥¤");
       }
 
       const bookingResponse = await fetch(
@@ -352,7 +353,14 @@ export default function HostDashboard() {
           </div>
         )}
 
-        {/* Statistics */}
+        {!loading && !error && (
+  <BookingAnalytics
+    bookings={bookings}
+    variant="host"
+  />
+)}
+
+{/* Statistics */}
         <div className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className={`${cardClass} p-6`}>
             <Building2 className="mb-4 text-blue-500" size={30} />
@@ -544,7 +552,7 @@ export default function HostDashboard() {
                           </p>
 
                           <p className="mt-1 text-2xl font-bold">
-                            ৳{booking.price}
+                            à§³{booking.price}
                           </p>
                         </div>
 
@@ -598,3 +606,4 @@ export default function HostDashboard() {
     </main>
   );
 }
+
